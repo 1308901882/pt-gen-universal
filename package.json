@@ -57,7 +57,7 @@
     "redis": "^5.11.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.2",
     "esbuild": "0.27.7",
     "miniflare": "4.20260401.0",
