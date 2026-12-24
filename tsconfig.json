@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["html2bbcode", "node"]
+  },
+  "include": ["src", "lib", "api", "edge-functions", "netlify/edge-functions", "__tests__"]
+}

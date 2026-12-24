@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["html2bbcode", "node"]
+  },
+  "include": ["__tests__", "vitest.config.ts"]
+}

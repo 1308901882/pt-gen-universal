@@ -1,0 +1,17 @@
+// prettier-ignore
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pt-gen-universal",
+  "main": "src/adapters/cloudflare.ts",
+  "compatibility_date": "2025-05-04",
+  "kv_namespaces": [
+    {
+      "binding": "PT_GEN_STORE","id": "7f4bec7e744e44bfa5f4912e1b4062fa"
+    }
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true
+    }
+  }
+}

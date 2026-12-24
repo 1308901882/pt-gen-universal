@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+Cargo.lock
+bin/
+pkg/
+wasm-pack.log
+worker/
+dist/
+app.js
+coverage/
+node_modules/
+.cargo-ok
+.idea
+.wrangler/
+.env
+.dev.vars
+.DS_Store

@@ -1,0 +1,83 @@
+{
+  "name": "pt-gen-universal",
+  "version": "2.0.1",
+  "description": "PT-Gen on server and serverless platforms",
+  "packageManager": "pnpm@9.15.9",
+  "main": "src/adapters/node.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/adapters/node.ts",
+    "dev:web": "pnpm --dir web run dev",
+    "dev:cf": "wrangler dev",
+    "dev:bun": "bun --hot src/adapters/bun.ts",
+    "dev:node": "tsx watch src/adapters/node.ts",
+    "build:web": "pnpm --dir web run build",
+    "generate:homepage": "pnpm run build:web && node scripts/generate-homepage.mjs",
+    "check:homepage": "pnpm --dir web run check && pnpm run build:web && node scripts/generate-homepage.mjs --check",
+    "check:runtime-entries": "pnpm exec tsx scripts/smoke-runtime-entries.mjs",
+    "check:types": "pnpm exec tsc -p tsconfig.edge.json && pnpm exec tsc -p tsconfig.node.json && pnpm exec tsc -p tsconfig.test.json",
+    "start": "pnpm run start:node",
+    "build:server": "esbuild src/adapters/node.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=dist/server.mjs --sourcemap=external",
+    "build:node": "pnpm run check:homepage && pnpm run check:types && pnpm run build:server",
+    "build:cf": "wrangler deploy",
+    "build:vercel": "pnpm run check:homepage && pnpm run check:types && esbuild app.ts --bundle --platform=node --target=node24 --format=esm --packages=external --outfile=app.js",
+    "build:netlify": "pnpm run check:homepage && pnpm run check:types",
+    "build:edgeone": "pnpm run check:homepage && pnpm run check:types",
+    "start:bun": "bun src/adapters/bun.ts",
+    "start:node": "pnpm run start:server",
+    "start:server": "node dist/server.mjs",
+    "build": "wrangler build",
+    "deploy": "wrangler deploy",
+    "format": "prettier --write \"**/*.{ts,js,json,jsonc,md,svelte,css}\" pnpm-workspace.yaml",
+    "format:check": "prettier --check \"**/*.{ts,js,json,jsonc,md,svelte,css}\" pnpm-workspace.yaml",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm run format:check && pnpm run check:homepage && pnpm run check:runtime-entries && pnpm run check:worker && pnpm run check:types && pnpm run test:coverage && pnpm run build",
+    "check:worker": "node scripts/smoke-worker.mjs"
+  },
+  "engines": {
+    "node": "24.x",
+    "pnpm": ">=9 <10"
+  },
+  "author": "YunFeng <YunFengZero@outlook.com>",
+  "forkedFrom": "github.com/Rhilip/pt-gen-cfworker",
+  "contributors": [
+    "Rhilip <rhilipruan@gmail.com>"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^1.19.17",
+    "@netlify/blobs": "^10.7.13",
+    "@upstash/redis": "^1.37.0",
+    "cheerio": "^1.1.2",
+    "hono": "^4.13.13",
+    "html2bbcode": "^1.2.6",
+    "redis": "^5.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@vitest/coverage-v8": "^4.1.2",
+    "esbuild": "0.27.7",
+    "miniflare": "4.20260401.0",
+    "prettier": "^3.4.2",
+    "prettier-plugin-svelte": "^4.1.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.17",
+    "wrangler": "^4.59.1"
+  },
+  "overrides": {
+    "@fastify/busboy": "^3.2.2",
+    "entities": "^7.0.0",
+    "undici": "^7.30.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@fastify/busboy": "^3.2.2",
+      "entities": "^7.0.0",
+      "undici": "^7.30.0"
+    }
+  }
+}
