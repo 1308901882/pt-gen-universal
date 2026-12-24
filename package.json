@@ -61,7 +61,7 @@
     "@vitest/coverage-v8": "^4.1.2",
     "esbuild": "0.27.7",
     "miniflare": "4.20260401.0",
-    "prettier": "^3.4.2",
+    "prettier": "^3.10.3",
     "prettier-plugin-svelte": "^4.1.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
